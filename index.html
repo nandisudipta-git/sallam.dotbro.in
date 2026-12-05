@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<title>Sallam · .BRO</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sallam भाई, .BRO में आपके लिए एक सीट रखी है।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&family=Teko:wght@500&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* THE DOT BOT
+   One screen, one thought. The red .BRO dot is r.v: it travels to wherever it is "speaking",
+   breathes while it waits, squashes while it thinks, and becomes the microphone when it is Sallam's turn.
+   Same family as srv.dotbro.in: black, off-white, red; Bebas Neue / DM Sans / Space Mono (+ Teko / Mukta for Hindi). */
+:root{color-scheme:dark;--bg:#0A0A0A;--ink:#F7F6F2;--dim:rgba(247,246,242,.55);--faint:rgba(247,246,242,.28);--line:rgba(247,246,242,.12);--red:#D10000;
+  --body:"DM Sans",system-ui,sans-serif;--disp:"Bebas Neue",Impact,sans-serif;--dw:400;--dlh:.95}
+html[lang=hi]{--body:"Mukta","DM Sans",system-ui,sans-serif;--disp:"Teko","Bebas Neue",sans-serif;--dw:500;--dlh:1.08}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font:18px/1.6 var(--body);overflow:hidden;
+  background-image:radial-gradient(700px 420px at 50% 115%,rgba(209,0,0,.16),transparent 65%)}
+.mono{font:400 12px/1.5 "Space Mono",monospace;letter-spacing:.06em;color:var(--dim)}
+button{font:inherit;color:inherit}
+
+/* chrome */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
+.hl,.hr{display:flex;align-items:center;gap:12px}
+.logo{font:400 22px/1 "Bebas Neue",sans-serif;display:inline-flex;align-items:flex-start;gap:2px}
+.logo i{width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:2px}
+.ghost{appearance:none;background:none;border:1px solid var(--line);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;font:500 13px var(--body);color:var(--dim)}
+.ghost:hover{color:var(--ink)}
+#back{width:32px;padding:0;display:grid;place-items:center}
+#back[disabled]{opacity:0;pointer-events:none}
+
+/* stage */
+#stage{position:fixed;inset:0;overflow-y:auto;padding:calc(76px + env(safe-area-inset-top)) 22px calc(110px + env(safe-area-inset-bottom));display:flex}
+.scene{margin:auto;width:100%;max-width:600px;transition:opacity .35s ease,transform .35s ease}
+.scene.out{opacity:0;transform:translateY(-12px)}
+.anchor{display:block;width:44px;height:44px;margin:0 0 18px -13px}
+.center{text-align:center}.center .anchor{margin:0 auto 26px}
+
+/* type */
+h1{font:var(--dw) clamp(56px,15vw,112px)/var(--dlh) var(--disp);margin:0;letter-spacing:.005em;text-wrap:balance}
+.wh .l2{text-wrap:balance}
+h2{font:var(--dw) clamp(36px,9vw,60px)/1.05 var(--disp);margin:0 0 14px;text-wrap:balance}
+html[lang=hi] h2{line-height:1.2}
+p{margin:0 0 12px}
+.say{font-size:clamp(19px,4.8vw,23px);line-height:1.55;max-width:34ch}
+.reply{color:var(--dim);font-size:16px;margin:0 0 22px;display:flex;gap:8px}
+.reply b{font:700 11px/2 "Space Mono",monospace;color:var(--red);letter-spacing:.08em;flex:none}
+.thought{color:var(--dim);font-size:17px;margin:0 0 10px}
+.hint{color:var(--faint);font-size:15px;margin:6px 0 0}
+.sig{color:var(--dim);margin-top:18px}
+.label{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(4px);animation:w .55s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes w{to{opacity:1;transform:none;filter:none}}
+
+
+/* WELCOME WASH: pearl white -> maroon -> .BRO red, then the journey continues on black */
+#wash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:#0A0A0A;transition:opacity 1s ease;overflow:hidden}
+#wash.on{opacity:1;animation:wash 4.6s cubic-bezier(.55,0,.35,1) .2s both}
+#wash.on.gone{opacity:0}
+@keyframes wash{0%,30%{background-color:#F3EEE4}64%{background-color:#5A0716}100%{background-color:#B80000}}
+#wash::before{content:"";position:absolute;inset:-25%;opacity:0;
+  background:radial-gradient(38% 32% at 28% 30%,rgba(255,214,224,.85),transparent 70%),radial-gradient(42% 38% at 72% 58%,rgba(208,222,255,.75),transparent 70%),radial-gradient(48% 44% at 45% 88%,rgba(255,240,210,.9),transparent 70%),radial-gradient(30% 30% at 80% 18%,rgba(226,255,240,.6),transparent 70%)}
+#wash.on::before{animation:nacre 4.6s ease-in-out .2s both,drift 7s ease-in-out infinite alternate}
+@keyframes nacre{0%,28%{opacity:1}58%,100%{opacity:0}}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+#wash::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(20,0,0,.55))}
+#wash.on::after{animation:vig 4.6s ease-in-out .2s both}
+@keyframes vig{0%,55%{opacity:0}100%{opacity:1}}
+#stage{z-index:1}
+.wh .l1,.wh .l2{display:block;animation:ink 4.6s cubic-bezier(.55,0,.35,1) .2s both}
+.wh .l2{font-size:.62em;line-height:1.05;margin-top:.12em}
+html[lang=hi] .wh .l2{line-height:1.2}
+@keyframes ink{0%,32%{color:#2A0A10;text-shadow:none}60%,100%{color:#FFFDF7;text-shadow:0 2px 30px rgba(0,0,0,.25)}}
+.wh .l1{opacity:0;animation:ink 4.6s cubic-bezier(.55,0,.35,1) .2s both,rise .9s cubic-bezier(.2,.7,.2,1) .5s both}
+.wh .l2{opacity:0;animation:ink 4.6s cubic-bezier(.55,0,.35,1) .2s both,rise .9s cubic-bezier(.2,.7,.2,1) 1.1s both}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#bot.onwash .core{animation:dotwash 4.6s cubic-bezier(.55,0,.35,1) .2s both,breathe 3.2s ease-in-out infinite}
+@keyframes dotwash{0%,40%{background:#D10000}62%,100%{background:#FFFDF7}}
+body.s0 header{opacity:0;pointer-events:none}
+header{transition:opacity .6s}
+body.s0 footer{background:none}
+body.s0 #next{background:#FFFDF7;color:#8A0010;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;animation:fadein .6s ease 3.6s both}
+body.s0 #status{color:rgba(255,253,247,.75);opacity:0;animation:fadein .6s ease 3.6s both}
+@keyframes fadein{to{opacity:1}}
+
+/* answer */
+.field{margin-top:26px;border-bottom:1px solid var(--line);transition:border-color .2s}
+.field:focus-within{border-color:var(--red)}
+textarea,input[type=text]{width:100%;background:transparent;border:0;outline:none;color:var(--ink);font:20px/1.5 var(--body);padding:8px 0 10px;resize:none}
+textarea::placeholder,input::placeholder{color:var(--faint)}
+.chips{display:grid;gap:10px;margin-top:24px}
+.chip{appearance:none;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:48px;transition:border-color .2s,background .2s}
+.chip strong{display:block;font:var(--dw) 24px/1.1 var(--disp)}
+.chip span{color:var(--dim);font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--red);background:rgba(209,0,0,.12)}
+.check{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:17px}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:3px}
+
+/* bottom bar */
+footer{position:fixed;inset:auto 0 0 0;z-index:20;padding:0 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,10,10,0),#0A0A0A 40%)}
+.road{position:relative;height:2px;background:var(--line);margin:0 0 10px;border-radius:2px}
+.road i{position:absolute;inset:0 auto 0 0;background:var(--red);box-shadow:0 0 10px var(--red);border-radius:2px;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.ends{display:flex;justify-content:space-between;margin-bottom:12px}
+.act{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.btn{appearance:none;border:0;border-radius:999px;min-height:48px;padding:0 24px;font:700 16px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--ink);color:#0A0A0A;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(209,0,0,.9)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.reach{margin-top:28px}.reach .num{display:block;font:700 26px/1.2 var(--body);color:var(--ink);text-decoration:none;letter-spacing:.02em;margin:6px 0 14px}.reach .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.skip{appearance:none;background:none;border:0;color:var(--dim);cursor:pointer;min-height:44px;padding:0 6px;font:500 15px var(--body)}
+#status{flex:1;text-align:center}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+textarea:focus-visible,input[type=text]:focus-visible{outline:none}
+
+/* the dot bot */
+#bot{position:fixed;left:0;top:0;z-index:30;width:44px;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;
+  transition:transform .9s cubic-bezier(.5,1.5,.45,1)}
+#bot .core{width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(209,0,0,.9),0 0 50px rgba(209,0,0,.35);animation:breathe 3.2s ease-in-out infinite;transition:width .4s,height .4s}
+@keyframes breathe{50%{box-shadow:0 0 26px rgba(209,0,0,1),0 0 80px rgba(209,0,0,.5);transform:scale(1.12)}}
+#bot.big .core{width:30px;height:30px}
+#bot.think .core{animation:think .5s ease-in-out}
+@keyframes think{30%{transform:scale(1.5,.6)}60%{transform:scale(.8,1.25)}100%{transform:none}}
+#bot.live .core{width:56px;height:56px;animation:none;background:radial-gradient(circle,#ff2a2a,var(--red))}
+#bot.live::before,#bot.live::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(209,0,0,.6);animation:ring 1.4s ease-out infinite}
+#bot.live::after{animation-delay:.7s}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+#bot .mic{position:absolute;width:20px;height:20px;color:#fff;opacity:0;transition:opacity .3s}
+#bot.mico .mic{opacity:1}
+#bot.mico .core{width:40px;height:40px}
+
+/* seat card (same family as srv) */
+.seat{border:1px solid var(--line);border-radius:26px;padding:26px 22px;background:linear-gradient(180deg,#171717,#0f0f0f);box-shadow:0 40px 80px -40px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.chipline{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:22px}
+.chipline i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.av{position:relative;width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#2a2a2a,#121212);border:1px solid var(--line);display:grid;place-items:center;font:400 34px/1 "Bebas Neue",sans-serif;margin-bottom:18px}
+.av::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.seat h2 em{font-style:normal;color:var(--red)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0;font-size:16px}
+.facts dt{color:var(--dim)}.facts dd{margin:0}
+.seatfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+.sends{display:grid;gap:10px;margin-top:22px}
+.sends .row{display:flex;gap:10px}.sends .row .btn{flex:1}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="s0">
+<header>
+  <div class="hl"><button class="ghost" id="back" aria-label="पीछे">←</button><span class="mono">sallam.dotbro.in</span></div>
+  <div class="hr"><span class="mono" id="count">01 / 16</span><button class="ghost" id="lang"></button><span class="logo" aria-label=".BRO"><i></i>BRO</span></div>
+</header>
+
+<div id="wash" aria-hidden="true"></div>
+<main id="stage"><div class="scene" id="scene"></div></main>
+
+<footer>
+  <div id="roadbox" hidden><div class="road"><i id="fill"></i></div><div class="ends mono"><span id="from"></span><span id="to"></span></div></div>
+  <div class="act"><button class="skip" id="skip"></button><span class="mono" id="status" aria-live="polite"></span><button class="btn red" id="next"></button></div>
+</footer>
+
+<button id="bot" aria-label="r.v"><span class="core"></span><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+
+<script>
+{
+const RON="919547727143",SUB="sallam";
+const T={
+hi:{
+ toggle:"EN",back:"पीछे",
+ h1:'<span class="l1">Sallam,</span><span class="l2">.BRO में आपका स्वागत है।</span>',
+ hi1:"मैं r.v हूँ। यह लाल dot.",hi2:"Ron ने मुझे आपके पास भेजा है।",hi3:"एक पल रुकिए। बस पाँच मिनट।",
+ tap:"dot छुइए, या आगे दबाइए",
+ letterLabel:"Ron की चिट्ठी",
+ letter:["भाई, आज Rapido की एक सवारी में हमारी मुलाक़ात हुई, और मैं चाहता हूँ कि आप .BRO का हिस्सा बनें।",".BRO उन लोगों का छोटा-सा दायरा है जिन पर मुझे भरोसा है और जिनकी मैं इज़्ज़त करता हूँ। बादशाहपुर से आप इसमें हों, तो मुझे बहुत ख़ुशी होगी।","आपकी कहानी सबसे पहले कोई और नहीं सुनाएगा। इसीलिए कुछ भी बनाने से पहले मैं आपसे पूछ रहा हूँ। जब तक आप देखकर हाँ नहीं कहेंगे, कुछ भी लाइव नहीं होगा।"],
+ sign:"— Ron",
+ noteLabel:"बड़े भाई की ओर से",
+ note:"छोटे भाई, बस इतना कहूँगा: जो भी सपना है, उसे कभी छोटा मत समझना। .BRO में तुम अकेले नहीं हो। कभी कुछ चाहिए हो, सलाह हो या बस दिल की बात करनी हो, तो बेझिझक अपने इस बड़े भाई को बोलना।",
+ reach:"Ron का नंबर",call:"कॉल करें",waMe:"WhatsApp करें",begin:"शुरू करें",next:"आगे",skip:"छोड़ें",ok:"हो गया",
+ from:"बादशाहपुर",to:"आपका सपना",
+ ph:"लिखिए, या dot छूकर बोलिए…",other:"कुछ और? यहाँ लिखिए",
+ micOn:"सुन रहा हूँ…",micHint:"dot छूकर बोलिए",micNo:"यहाँ बोलकर लिखना नहीं चलता, लिख दीजिए",micErr:"आवाज़ नहीं पकड़ी, फिर से छुइए",
+ skipReply:"कोई बात नहीं, आगे चलते हैं।",bhai:" भाई",
+ Q:[
+  ["शुरुआत नाम से। नाम वो पहली कहानी है जो हम दुनिया को सुनाते हैं।","लोग आपको किस नाम से पुकारें?","जैसा आप अपने पेज पर लिखा देखना चाहते हैं।","{n}, अच्छा नाम है। आगे मैं आपको इसी नाम से बुलाऊँगा।"],
+  ["किसी का एक दिन देखकर उसकी पूरी ज़िंदगी की झलक मिल जाती है।","बादशाहपुर में आपका दिन कैसा गुज़रता है?","गाड़ी चलाने के अलावा घर, काम, शौक़। एक-दो लाइन काफ़ी हैं।","जो रोज़ इतनी सड़कें नापता है, वो लोगों को भी ख़ूब पहचानता है।"],
+  ["हम बड़े फ़ैसलों से कम, छोटे पलों और कुछ ख़ास लोगों से ज़्यादा बनते हैं।","किस पल या इंसान ने आपको आज का आप बनाया?","छोटी कहानियाँ अक्सर सबसे अच्छी होती हैं।","शुक्रिया, {n}। यह बात आपके पेज की जान बन सकती है।"],
+  ["किताबें बहुत कुछ सिखाती हैं, पर ज़िंदगी की सिखाई बात सबसे पक्की होती है।","ज़िंदगी ने अब तक सबसे काम की कौन-सी बात सिखाई?","काम में, परिवार में, कहीं भी।","यह सीख किसी और भाई के बहुत काम आएगी।"],
+  ["गर्व घमंड नहीं है। यह अपनी मेहनत को पहचानना है।","अब तक किस बात पर सबसे ज़्यादा गर्व है?","कुछ जो आपने बनाया, किया, या जिससे आप गुज़रे।","इस पर गर्व होना ही चाहिए, {n}।"],
+  ["जिस मंज़िल का नाम ले लिया, वो आधी पास आ जाती है।","अगले कुछ सालों में आप किस ओर बढ़ रहे हैं?","बड़ा हो या छोटा, सब स्वागत है।","मंज़िल नोट कर ली। .BRO में भाई एक-दूसरे को वहाँ तक पहुँचाते हैं।"],
+  ["भाईचारा दोनों तरफ़ चलता है: कुछ देना, कुछ लेना।","आप किसी भाई की मदद कैसे करना चाहेंगे?","जो ठीक लगे, चुन लीजिए। बाद में बदल सकते हैं।","हर भाई का देने का तरीक़ा अलग है, और यही इसकी ख़ूबसूरती है।"],
+  ["मदद माँगना कमज़ोरी नहीं, हिम्मत का काम है।","अभी कोई भाई आपकी किस चीज़ में मदद कर सकता है?","किसी से मिलवाना, सलाह, कोई हुनर, कोई हाथ।","यह बात Ron तक पहुँचेगी। देखते हैं कौन-सा भाई साथ दे सकता है।"],
+  ["चेहरा भरोसा जोड़ता है, पर यह पूरी तरह आपकी मर्ज़ी है।","पेज पर अपनी फ़ोटो चाहेंगे?","हाँ कहें तो बाद में Ron को एक फ़ोटो भेज दीजिए।","ठीक है, नोट कर लिया।"],
+  ["आपकी कहानी, आपकी शर्तें।","कुछ ऐसा जो आप पेज पर नहीं चाहते?","कुछ निजी, या जो सबके सामने न आए।","बिल्कुल। जो आप नहीं चाहते, वो पेज पर नहीं आएगा।"],
+  ["आख़िरी बात। आपकी इजाज़त के बिना कुछ नहीं बनेगा।","आपकी इजाज़त","जिससे आप सहज हों, उस पर टिक कीजिए।","शुक्रिया, {n}। सफ़र पूरा हुआ।"]
+ ],
+ photo:["हाँ, भेज दूँगा","फ़ोटो नहीं, शुक्रिया","बाद में बताऊँगा"],
+ modes:[["आवाज़","pod.BRO पर कहानियाँ और सीख बाँटें"],["ज्ञान","gyan.BRO पर जो जानते हैं, वो सिखाएँ"],["रास्ते","लोगों से मिलवाएँ, साझेदारियाँ जोड़ें"],["बस एक भाई","जब किसी को दोस्त चाहिए, साथ रहें"]],
+ perms:["मुझे ख़ुशी है कि Ron मेरा पेज sallam.dotbro.in पर बनाए।","Ron मेरे जवाबों से इसे लिख सकते हैं।","लाइव होने से पहले मैं पेज देखूँगा, बदलाव माँग सकता हूँ या उसे हटवा सकता हूँ।"],
+ permYes:"तीनों बातों पर हाँ।",
+ seatChip:"डायरेक्टरी कार्ड · आरक्षित",
+ seatH:(n)=>`${n},<br>एक सीट आपके लिए <em>रखी है।</em>`,
+ fFrom:"कहाँ से",fTo:"मंज़िल",fMode:"मदद का तरीक़ा",fLesson:"ज़िंदगी की सीख",
+ drafted:"r.v ने आपके जवाबों से लिखा",status:"स्थिति · आपकी हाँ का इंतज़ार",
+ sendWa:"WhatsApp पर Ron को भेजें",sendSms:"SMS",copy:"कॉपी",edit:"बदलें",
+ copied:"कॉपी हो गया",copyFail:"कॉपी नहीं हुआ",
+ head:"Ron, sallam.dotbro.in के लिए मेरे जवाब",skipped:"(छोड़ दिया)",
+ permLine:"इजाज़त: मुझे ख़ुशी है कि आप इन जवाबों से sallam.dotbro.in पर मेरा पेज बनाएँ। लाइव होने से पहले मैं उसे देखूँगा।"
+},
+en:{
+ toggle:"हिं",back:"Back",
+ h1:'<span class="l1">Sallam,</span><span class="l2">you\'re welcome in .BRO.</span>',
+ hi1:"I'm r.v. This red dot.",hi2:"Ron sent me to you.",hi3:"Stay a moment. Just five minutes.",
+ tap:"tap the dot, or press next",
+ letterLabel:"A letter from Ron",
+ letter:["Bro, we met today on a Rapido ride, and I'd like you to be part of .BRO.","It's a small circle of people I trust and respect, and I'd be glad to have you in it, all the way from Badshahpur.","Nobody else gets to tell your story first. That's why I'm asking you before I make anything. Nothing goes live until you've seen it and said yes."],
+ sign:"— Ron",
+ noteLabel:"From your elder brother",
+ note:"Little bro, just one thing: whatever your dream is, never think of it as small. In .BRO you're not alone. If you ever need anything, advice or just someone to talk to, don't hesitate to tell your big brother.",
+ reach:"Ron's number",call:"Call",waMe:"WhatsApp",begin:"Begin",next:"Next",skip:"Skip",ok:"Done",
+ from:"Badshahpur",to:"Your dream",
+ ph:"Type, or tap the dot and speak…",other:"Something else? Write it here",
+ micOn:"Listening…",micHint:"tap the dot to speak",micNo:"Voice typing doesn't work here, please type",micErr:"Didn't catch that, tap again",
+ skipReply:"No problem, let's keep moving.",bhai:" bhai",
+ Q:[
+  ["Let's start with a name. A name is the first story we tell the world.","What should people call you?","As you'd like it written on your page.","{n}, good name. That's what I'll call you from here."],
+  ["One ordinary day says a lot about a whole life.","What does a day in Badshahpur look like for you?","Besides driving: home, work, hobbies. A line or two is plenty.","Someone who reads that many roads every day learns to read people too."],
+  ["We're shaped less by big decisions than by small moments and a few people.","Which moment or person made you who you are today?","The small stories are usually the best ones.","Thank you, {n}. That could be the heart of your page."],
+  ["Books teach a lot, but what life teaches sticks the longest.","What's the most useful thing life has taught you?","In work, in family, anywhere.","That lesson will help another bro."],
+  ["Pride isn't arrogance. It's recognising your own effort.","What are you proudest of so far?","Something you built, did, or got through.","You should be proud of that, {n}."],
+  ["Once you name a destination, it's already half closer.","Where are you heading in the next few years?","Big or small, it's all welcome.","Destination noted. In .BRO, bros help each other get there."],
+  ["Brotherhood runs both ways: some giving, some taking.","How would you like to help a bro?","Pick any that feel right. You can change this later.","Every bro gives in his own way, and that's the beauty of it."],
+  ["Asking for help isn't weakness. It takes courage.","What could a bro help you with right now?","An introduction, advice, a skill, a hand.","This will reach Ron. Let's see which bro can help."],
+  ["A face builds trust, but this is entirely your call.","Would you like a photo on your page?","If yes, send one to Ron afterwards.","Okay, noted."],
+  ["Your story, your terms.","Anything you'd like left off your page?","Anything private, or anything you'd rather keep off it.","Of course. What you don't want won't be there."],
+  ["Last thing. Nothing gets made without your permission.","Your permission","Tick what you're comfortable with.","Thank you, {n}. Journey complete."]
+ ],
+ photo:["Yes, I'll send one","No photo, thanks","I'll decide later"],
+ modes:[["Voice","Share stories and lessons on pod.BRO"],["Knowledge","Teach what you know on gyan.BRO"],["Doors","Open introductions and alliances"],["Just a bro","Be there when someone needs a friend"]],
+ perms:["I'm happy for Ron to make my page at sallam.dotbro.in.","Ron can use my answers to write it.","I'll see it before it goes live, and can ask for changes or have it taken down."],
+ permYes:"Yes to all three.",
+ seatChip:"Directory card · Reserved",
+ seatH:(n)=>`${n},<br>a seat is kept <em>for you.</em>`,
+ fFrom:"From",fTo:"Heading to",fMode:"Help mode",fLesson:"Life taught me",
+ drafted:"Drafted by r.v from your answers",status:"Status · Waiting for your yes",
+ sendWa:"Send to Ron on WhatsApp",sendSms:"SMS",copy:"Copy",edit:"Edit",
+ copied:"Copied",copyFail:"Couldn't copy",
+ head:"Ron, my answers for sallam.dotbro.in",skipped:"(skipped)",
+ permLine:"Permission: I'm happy for you to make my page at sallam.dotbro.in using these answers. I'll see it before it goes live."
+}};
+
+const KEYS=["name","now","memory","lesson","proud","next","mode","need","photo","leave","perm"];
+const TYPE={mode:"modes",photo:"pick",perm:"perm"};
+const PK=["p1","p2","p3"];
+// scenes: 0 welcome, 1 r.v hello, 2 letter, 3 elder-bro note, 4..14 questions, 15 seat card
+const FIRSTQ=4,LASTQ=FIRSTQ+KEYS.length-1,SEAT=LASTQ+1,TOTAL=SEAT+1;
+let A={},s=0,L="hi",busy=false,rec=null;
+try{A=JSON.parse(localStorage.getItem(SUB+"-v3")||"{}");s=Math.min(+(localStorage.getItem(SUB+"-s")||0),SEAT);L=localStorage.getItem(SUB+"-lang")||"hi"}catch(e){}
+const save=()=>{try{localStorage.setItem(SUB+"-v3",JSON.stringify(A));localStorage.setItem(SUB+"-s",s)}catch(e){}};
+const $=id=>document.getElementById(id);
+const t=()=>T[L];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nm=()=>(A.name&&A.name.trim())||"Sallam";
+const fill=x=>x.replace(/\{n\}/g,nm()+t().bhai);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const bot=$("bot"),scene=$("scene");
+
+function ans(k){
+  if(k==="mode")return[...(A.mode||[]).map(j=>t().modes[j][0]),A.modeOther].filter(Boolean).join(", ");
+  if(k==="photo")return typeof A.photo==="number"?t().photo[A.photo]:"";
+  if(k==="perm")return PK.every(p=>A[p])?t().permYes:"";
+  return(A[k]||"").trim();
+}
+// word-by-word reveal: the dot "speaks" a line
+function words(text,delay=0,step=55){
+  return esc(text).split(/(\s+)/).map(w=>{if(/^\s+$/.test(w)||!w)return w;const d=delay;delay+=step;return`<span class="w" style="animation-delay:${d}ms">${w}</span>`}).join("");
+}
+function wordsLen(text,step=55){return text.split(/\s+/).length*step}
+
+/* ---------- scenes ---------- */
+function render(){
+  const T_=t();let h="",center=false;
+  const qi=s-FIRSTQ;
+  if(s===0){center=true;h=`<span class="anchor"></span><h1 class="wh">${T_.h1}</h1>`}
+  else if(s===1){center=true;let d=150;h=`<span class="anchor"></span><p class="say">${words(T_.hi1,d)}</p>`;d+=wordsLen(T_.hi1)+500;
+    h+=`<p class="say">${words(T_.hi2,d)}</p>`;d+=wordsLen(T_.hi2)+500;h+=`<p class="say" style="color:var(--dim)">${words(T_.hi3,d)}</p>`}
+  else if(s===2){let d=100;h=`<span class="anchor"></span><p class="mono label"><i></i>${esc(T_.letterLabel)}</p>`+T_.letter.map(x=>{const r=`<p class="say">${words(x,d,28)}</p>`;d+=wordsLen(x,28)+250;return r}).join("")+`<p class="sig">${esc(T_.sign)}</p>`}
+  else if(s===3){h=`<span class="anchor"></span><p class="mono label"><i></i>${esc(T_.noteLabel)}</p><p class="say">${words(T_.note,100,40)}</p><p class="sig">${esc(T_.sign)}</p><div class="reach"><p class="mono label"><i></i>${esc(T_.reach)}</p><a class="num" href="tel:+${RON}">+91 95477 27143</a><div class="row"><a class="btn line" href="tel:+${RON}">${esc(T_.call)}</a><a class="btn red" href="https://wa.me/${RON}" target="_blank" rel="noopener">${esc(T_.waMe)}</a></div></div>`}
+  else if(s<=LASTQ){
+    const k=KEYS[qi],q=T_.Q[qi],type=TYPE[k];
+    let rep="";if(qi>0){const pk=KEYS[qi-1];rep=`<p class="reply"><b>r.v</b><span>${esc(ans(pk)?fill(T_.Q[qi-1][3]):T_.skipReply)}</span></p>`}
+    const d0=rep?450:100;
+    h=`${rep}<span class="anchor"></span><p class="thought">${words(q[0],d0,35)}</p><h2>${words(q[1],d0+wordsLen(q[0],35)+250,70)}</h2><p class="hint">${esc(q[2])}</p>`;
+    if(!type)h+=`<div class="field"><textarea id="f" rows="1" placeholder="${esc(T_.ph)}" ${k==="name"?'autocomplete="name"':""}>${esc(A[k]||"")}</textarea></div>`;
+    else if(type==="modes"){const sel=A.mode||[];h+=`<div class="chips">${T_.modes.map(([n,dd],j)=>`<button type="button" class="chip" data-m="${j}" aria-pressed="${sel.includes(j)}"><strong>${esc(n)}</strong><span>${esc(dd)}</span></button>`).join("")}</div><div class="field"><input type="text" id="f" placeholder="${esc(T_.other)}" value="${esc(A.modeOther||"")}"></div>`}
+    else if(type==="pick")h+=`<div class="chips">${T_.photo.map((o,j)=>`<button type="button" class="chip" data-p="${j}" aria-pressed="${A.photo===j}"><strong>${esc(o)}</strong></button>`).join("")}</div>`;
+    else h+=`<div style="margin-top:22px">${T_.perms.map((x,j)=>`<label class="check"><input type="checkbox" id="${PK[j]}" ${A[PK[j]]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
+  }
+  else{ // seat card
+    const row=(l,v)=>v?`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`:"";
+    h=`<p class="reply"><b>r.v</b><span>${esc(fill(T_.Q[KEYS.length-1][3]))}</span></p><span class="anchor"></span>
+     <div class="seat"><span class="chipline mono"><i></i>${esc(T_.seatChip)}</span>
+      <div class="av">${esc(nm().charAt(0).toUpperCase())}</div>
+      <h2>${T_.seatH(esc(nm()+T_.bhai))}</h2>
+      <dl class="facts">${row(T_.fFrom,T_.from)}${row(T_.fTo,ans("next"))}${row(T_.fMode,ans("mode"))}${row(T_.fLesson,ans("lesson"))}</dl>
+      <div class="seatfoot mono"><span>${esc(T_.drafted)}</span><span>${esc(T_.status)}</span></div></div>
+     <div class="sends"><a class="btn red" id="wa" target="_blank" rel="noopener">${esc(T_.sendWa)}</a>
+      <div class="row"><a class="btn line" id="sms">${esc(T_.sendSms)}</a><button class="btn line" id="copy">${esc(T_.copy)}</button><button class="btn line" id="edit">${esc(T_.edit)}</button></div></div>`;
+  }
+  scene.className="scene"+(center?" center":"");scene.innerHTML=h;
+  washFor(s);
+  $("stage").scrollTop=0;
+  chrome();wire();requestAnimationFrame(placeBot);
+}
+
+/* ---------- chrome: counter, road, buttons ---------- */
+function chrome(){
+  const T_=t(),qi=s-FIRSTQ,isQ=s>=FIRSTQ&&s<=LASTQ;
+  $("count").textContent=String(s+1).padStart(2,"0")+" / "+String(TOTAL).padStart(2,"0");
+  $("lang").textContent=T_.toggle;$("back").disabled=s===0;$("back").setAttribute("aria-label",T_.back);
+  $("roadbox").hidden=!isQ;document.querySelector("footer").hidden=s===SEAT;$("from").textContent=T_.from;$("to").textContent=T_.to;
+  $("fill").style.width=(isQ?qi/(KEYS.length):s===SEAT?1:0)*100+"%";
+  $("skip").hidden=!isQ||KEYS[qi]==="perm";$("skip").textContent=T_.skip;
+  const nx=$("next");nx.hidden=s===SEAT;
+  nx.textContent=s===3?T_.begin:KEYS[qi]==="perm"?T_.ok:T_.next;
+  const typ=isQ?TYPE[KEYS[qi]]:"";
+  bot.classList.toggle("mico",isQ&&!typ&&!!SR);
+  bot.classList.toggle("big",s<=1);
+  $("status").textContent=s<=1?T_.tap:(isQ&&!typ&&SR?T_.micHint:"");
+  if(typ==="perm")nx.disabled=!PK.every(p=>A[p]);else nx.disabled=false;
+}
+
+/* ---------- the dot travels to whatever it is saying ---------- */
+function placeBot(){
+  const a=scene.querySelector(".anchor");if(!a)return;
+  const r=a.getBoundingClientRect();
+  bot.style.transform=`translate(${r.left}px,${r.top}px)`;
+}
+addEventListener("resize",placeBot);
+$("stage").addEventListener("scroll",placeBot,{passive:true});
+
+/* ---------- inputs ---------- */
+function wire(){
+  const f=$("f"),qi=s-FIRSTQ,k=KEYS[qi];
+  if(f&&f.tagName==="TEXTAREA"){const grow=()=>{f.style.height="auto";f.style.height=f.scrollHeight+"px";placeBot()};
+    f.oninput=()=>{A[k]=f.value;save();grow()};grow();
+    f.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();go(1)}};
+    if(matchMedia("(pointer:fine)").matches)setTimeout(()=>f.focus({preventScroll:true}),900)}
+  if(f&&f.tagName==="INPUT")f.oninput=()=>{A.modeOther=f.value;save()};
+  scene.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=+b.dataset.m;let x=A.mode||[];x=x.includes(m)?x.filter(y=>y!==m):[...x,m];A.mode=x;b.setAttribute("aria-pressed",x.includes(m));save()});
+  scene.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{A.photo=+b.dataset.p;scene.querySelectorAll("[data-p]").forEach(y=>y.setAttribute("aria-pressed",y===b));save();setTimeout(()=>go(1),250)});
+  PK.forEach(p=>{const c=$(p);if(c)c.onchange=()=>{A[p]=c.checked;save();chrome()}});
+  if(s===SEAT){
+    const msg=text();
+    $("wa").href="https://wa.me/"+RON+"?text="+encodeURIComponent(msg);
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&"ontouchend" in document);
+    $("sms").href="sms:+"+RON+(ios?"&body=":"?body=")+encodeURIComponent(msg);
+    $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("status").textContent=t().copied}catch(e){$("status").textContent=t().copyFail}};
+    $("edit").onclick=()=>{s=FIRSTQ;save();swap()};
+  }
+}
+
+/* ---------- voice: the dot is the microphone ---------- */
+function listen(){
+  const f=$("f");if(!f||f.tagName!=="TEXTAREA")return;
+  if(rec){rec.stop();return}
+  if(!SR){$("status").textContent=t().micNo;return}
+  try{rec=new SR()}catch(e){$("status").textContent=t().micNo;return}
+  rec.lang=L==="hi"?"hi-IN":"en-IN";rec.interimResults=true;rec.continuous=false;
+  const base=f.value.trim()?f.value.trim()+" ":"";
+  rec.onresult=e=>{let x="";for(const r of e.results)x+=r[0].transcript;f.value=base+x;f.oninput()};
+  rec.onerror=e=>{$("status").textContent=/not-allowed/.test(e.error)?t().micNo:t().micErr};
+  rec.onend=()=>{rec=null;bot.classList.remove("live");if($("status").textContent===t().micOn)$("status").textContent=t().micHint};
+  rec.start();bot.classList.add("live");$("status").textContent=t().micOn;
+}
+bot.onclick=()=>{
+  const isQ=s>=FIRSTQ&&s<=LASTQ;
+  if(isQ&&!TYPE[KEYS[s-FIRSTQ]])listen();
+  else if(s<FIRSTQ)go(1);
+  else{bot.classList.remove("think");void bot.offsetWidth;bot.classList.add("think")}
+};
+
+/* ---------- moving between scenes ---------- */
+function grab(){const f=$("f"),qi=s-FIRSTQ;if(!f)return;if(f.tagName==="INPUT")A.modeOther=f.value.trim();else A[KEYS[qi]]=f.value.trim();save()}
+function swap(){
+  if(rec)rec.stop();
+  busy=true;scene.classList.add("out");bot.classList.remove("think");void bot.offsetWidth;bot.classList.add("think");
+  setTimeout(()=>{render();busy=false},still?0:330);
+}
+function go(dir){
+  if(busy)return;
+  if(dir>0&&s>=FIRSTQ&&s<=LASTQ){grab();if(KEYS[s-FIRSTQ]==="perm"&&!PK.every(p=>A[p]))return}
+  else grab();
+  s=Math.max(0,Math.min(SEAT,s+dir));save();swap();
+}
+$("next").onclick=()=>go(1);
+$("back").onclick=()=>go(-1);
+$("skip").onclick=()=>{if(busy)return;const k=KEYS[s-FIRSTQ];const f=$("f");if(f)f.value="";
+  if(k==="mode"){A.mode=[];A.modeOther=""}else if(k==="photo")delete A.photo;else A[k]="";save();go(1)};
+$("lang").onclick=()=>{L=L==="hi"?"en":"hi";try{localStorage.setItem(SUB+"-lang",L)}catch(e){}document.documentElement.lang=L;grab();render()};
+addEventListener("keydown",e=>{if(e.target.closest("textarea,input"))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+function washFor(n){
+  const w=$("wash");document.body.classList.toggle("s0",n===0);
+  if(n===0){if(!w.classList.contains("on")||w.classList.contains("gone")){w.className="";void w.offsetWidth;w.className="on"}bot.classList.add("onwash")}
+  else{if(w.classList.contains("on"))w.classList.add("gone");bot.classList.remove("onwash")}
+}
+function text(){
+  const out=[t().head,""];
+  KEYS.forEach((k,n)=>{if(k==="perm")return;out.push((n+1)+". "+t().Q[n][1]);out.push(ans(k)||t().skipped);out.push("")});
+  out.push(t().permLine);return out.join("\n");
+}
+
+document.documentElement.lang=L;
+// the dot starts in the middle of an empty screen, then the welcome is written beside it
+bot.style.transform=`translate(${innerWidth/2-22}px,${innerHeight/2-22}px)`;
+if(s===0)washFor(0);
+setTimeout(render,still||s?0:600);
+document.fonts&&document.fonts.ready.then(placeBot);
+}
+</script>
+</body>
+</html>
